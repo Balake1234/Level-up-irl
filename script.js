@@ -888,10 +888,8 @@ if (onboardingNameInput) {
 
 if (getStartedBtn) {
   getStartedBtn.addEventListener('click', () => {
-    const name = onboardingNameInput?.value.trim();
-    if (name) {
-      saveProfile({ ...loadProfile(), name });
-    }
+    const name = onboardingNameInput?.value.trim() || '';
+    saveProfile({ ...loadProfile(), name });
     advanceFlow();
   });
 }
