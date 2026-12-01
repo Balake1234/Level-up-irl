@@ -11,6 +11,8 @@ const coachVibe = document.getElementById('coachVibe');
 const workoutTitle = document.getElementById('workoutTitle');
 const workoutRing = document.getElementById('workoutRing');
 const workoutPercent = document.getElementById('workoutPercent');
+const workoutProgressBar = document.getElementById('workoutProgressBar');
+const workoutProgressFill = document.getElementById('workoutProgressFill');
 const workoutStatus = document.getElementById('workoutStatus');
 const recoveryScore = document.getElementById('recoveryScore');
 const recoveryText = document.getElementById('recoveryText');
@@ -824,6 +826,8 @@ function renderWorkoutMetric() {
   if (workoutPercent) workoutPercent.textContent = `${percent}%`;
   if (workoutStatus) workoutStatus.textContent = state.workout ? 'Completed' : 'Not started';
   if (workoutRing) workoutRing.style.background = `conic-gradient(var(--accent) 0 ${percent}%, rgba(255,255,255,0.1) ${percent}% 100%)`;
+  if (workoutProgressBar) workoutProgressBar.setAttribute('aria-valuenow', String(percent));
+  if (workoutProgressFill) workoutProgressFill.style.width = `${percent}%`;
 }
 
 function applyPlan(goal) {
