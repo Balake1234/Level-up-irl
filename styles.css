@@ -144,6 +144,25 @@ h1 {
   font-size: 1rem;
 }
 
+.onboarding-name-field {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 360px);
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.onboarding-name-field input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+}
+
 .primary-btn,
 .ghost-btn,
 .text-btn,

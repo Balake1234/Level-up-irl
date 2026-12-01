@@ -1,5 +1,6 @@
 const screens = Array.from(document.querySelectorAll('.screen'));
 const getStartedBtn = document.getElementById('getStartedBtn');
+const onboardingNameInput = document.getElementById('onboardingNameInput');
 const goalNextBtn = document.getElementById('goalNextBtn');
 const planNextBtn = document.getElementById('planNextBtn');
 const goalCards = Array.from(document.querySelectorAll('.goal-card'));
@@ -881,8 +882,18 @@ function advanceFlow() {
   showScreen(currentIndex);
 }
 
+if (onboardingNameInput) {
+  onboardingNameInput.value = loadProfile().name;
+}
+
 if (getStartedBtn) {
-  getStartedBtn.addEventListener('click', advanceFlow);
+  getStartedBtn.addEventListener('click', () => {
+    const name = onboardingNameInput?.value.trim();
+    if (name) {
+      saveProfile({ ...loadProfile(), name });
+    }
+    advanceFlow();
+  });
 }
 
 if (goalNextBtn) {
