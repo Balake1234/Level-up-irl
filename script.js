@@ -1,3 +1,9 @@
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+
 const screens = Array.from(document.querySelectorAll('.screen'));
 const getStartedBtn = document.getElementById('getStartedBtn');
 const onboardingNameInput = document.getElementById('onboardingNameInput');
