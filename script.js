@@ -560,6 +560,8 @@ function showInputModal({ title, label, defaultValue, onSave }) {
     return;
   }
 
+  modalInput.hidden = false;
+  modalConfirm.textContent = 'Save';
   modalTitle.textContent = title;
   modalLabel.textContent = label;
   modalInput.value = defaultValue || '';
@@ -581,6 +583,28 @@ function showInputModal({ title, label, defaultValue, onSave }) {
     closeModal();
   };
 
+  modalOverlay.classList.remove('hidden');
+  modalOverlay.setAttribute('aria-hidden', 'false');
+}
+
+function showConfirmModal({ title, message, confirmLabel = 'Confirm', onConfirm }) {
+  if (!modalOverlay || !modalTitle || !modalLabel || !modalInput || !modalConfirm || !modalCancel) {
+    return;
+  }
+
+  modalTitle.textContent = title;
+  modalLabel.textContent = message;
+  modalInput.hidden = true;
+  modalConfirm.textContent = confirmLabel;
+  modalConfirm.onclick = () => {
+    modalOverlay.classList.add('hidden');
+    modalOverlay.setAttribute('aria-hidden', 'true');
+    onConfirm();
+  };
+  modalCancel.onclick = () => {
+    modalOverlay.classList.add('hidden');
+    modalOverlay.setAttribute('aria-hidden', 'true');
+  };
   modalOverlay.classList.remove('hidden');
   modalOverlay.setAttribute('aria-hidden', 'false');
 }
@@ -969,16 +993,44 @@ if (breakStartBtn) {
 }
 if (streakResetBtn) {
   streakResetBtn.addEventListener('click', () => {
-    saveStreak({ completedDates: [] });
-    saveCheckinState({ ...defaultCheckinState });
-    renderDailyCheckin();
+    showConfirmModal({
+      title: 'Reset streak?',
+      message: 'This clears the streak and today’s check-ins.',
+      confirmLabel: 'Reset streak',
+      onConfirm: () => {
+        saveStreak({ completedDates: [] });
+        saveCheckinState({ ...defaultCheckinState });
+        renderDailyCheckin();
+        renderWorkoutMetric();
+        renderHistory();
+        renderCoachVibe();
+        renderQuestBoard(selectedGoal);
+        renderWeekProgress(selectedGoal);
+        renderProgressChart(selectedGoal);
+        renderTodayFocus();
+      }
+    });
   });
 }
 
 if (resetDailyCheckinBtn) {
   resetDailyCheckinBtn.addEventListener('click', () => {
-    saveCheckinState({ ...defaultCheckinState });
-    renderDailyCheckin();
+    showConfirmModal({
+      title: 'Reset today’s check-in?',
+      message: 'This clears all four habits for today.',
+      confirmLabel: 'Reset check-in',
+      onConfirm: () => {
+        saveCheckinState({ ...defaultCheckinState });
+        renderDailyCheckin();
+        renderWorkoutMetric();
+        renderHistory();
+        renderCoachVibe();
+        renderQuestBoard(selectedGoal);
+        renderWeekProgress(selectedGoal);
+        renderProgressChart(selectedGoal);
+        renderTodayFocus();
+      }
+    });
   });
 }
 
@@ -1054,16 +1106,23 @@ if (adjustGoalsBtn) {
 
 if (weekResetBtn) {
   weekResetBtn.addEventListener('click', () => {
-    const plan = goalPlans[selectedGoal] || goalPlans['Build Muscle'];
+    showConfirmModal({
+      title: 'Reset week progress?',
+      message: 'This changes the week grid back to a fresh plan.',
+      confirmLabel: 'Reset week',
+      onConfirm: () => {
+        const plan = goalPlans[selectedGoal] || goalPlans['Build Muscle'];
     const resetProgress = Array(7).fill('upcoming');
     resetProgress[2] = 'active';
     weeklyProgress[selectedGoal] = resetProgress;
     renderWeekProgress(selectedGoal);
 
-    if (summaryHeadline && summaryBlurb) {
-      summaryHeadline.textContent = 'Week reset';
-      summaryBlurb.textContent = `${plan.heading} A fresh week is ready for you.`;
-    }
+        if (summaryHeadline && summaryBlurb) {
+          summaryHeadline.textContent = 'Week reset';
+          summaryBlurb.textContent = `${plan.heading} A fresh week is ready for you.`;
+        }
+      }
+    });
   });
 }
 
